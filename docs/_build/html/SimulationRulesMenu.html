@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+
+<html lang="pl" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>SimulationRulesMenu module &#8212; game-of-life-pygame 1.0 - dokumentacja</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=331e28ce"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=2827c288"></script>
+    <link rel="index" title="Indeks" href="genindex.html" />
+    <link rel="search" title="Szukaj" href="search.html" />
+    <link rel="next" title="View module" href="View.html" />
+    <link rel="prev" title="SimulationOptionsMenu module" href="SimulationOptionsMenu.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-SimulationRulesMenu">
+<span id="simulationrulesmenu-module"></span><h1>SimulationRulesMenu module<a class="headerlink" href="#module-SimulationRulesMenu" title="Link to this heading">¶</a></h1>
+<p>Moduł z klasą SimulationRulesMenu – podmenu do ustawiania reguł symulacji
+w grze w życie. Umożliwia zmianę reguł poprzez kliknięcia oraz wpisywanie tekstu.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="SimulationRulesMenu.SimulationRulesMenu">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">SimulationRulesMenu.</span></span><span class="sig-name descname"><span class="pre">SimulationRulesMenu</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">ui_manager</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame_gui.UIManager</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame_gui.elements.UIPanel</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">container_size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SimulationRulesMenu.SimulationRulesMenu" title="Link to this definition">¶</a></dt>
+<dd><p>Klasy bazowe: <a class="reference internal" href="EventEmitter.html#EventEmitter.EventEmitter" title="EventEmitter.EventEmitter"><code class="xref py py-class docutils literal notranslate"><span class="pre">EventEmitter</span></code></a></p>
+<p>Panel GUI pozwalający użytkownikowi edytować reguły symulacji
+poprzez przyciski oraz wpisywanie tekstu (np. «23/3»).
+Emituje zdarzenia do kontrolera.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="SimulationRulesMenu.SimulationRulesMenu.handle_button_press_event">
+<span class="sig-name descname"><span class="pre">handle_button_press_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SimulationRulesMenu.SimulationRulesMenu.handle_button_press_event" title="Link to this definition">¶</a></dt>
+<dd><p>Obsługuje kliknięcia w przyciski reguł i emituje zdarzenie „rule_change”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – zdarzenie kliknięcia z pygame_gui</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SimulationRulesMenu.SimulationRulesMenu.handle_text_entry_event">
+<span class="sig-name descname"><span class="pre">handle_text_entry_event</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">event</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SimulationRulesMenu.SimulationRulesMenu.handle_text_entry_event" title="Link to this definition">¶</a></dt>
+<dd><p>Obsługuje wpisanie tekstu w pole reguł i emituje zdarzenie „update_text_rule”.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>event</strong> – zdarzenie wpisania tekstu</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="SimulationRulesMenu.SimulationRulesMenu.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">model</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="Model.html#Model.GameModel" title="Model.GameModel"><span class="pre">GameModel</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#SimulationRulesMenu.SimulationRulesMenu.render" title="Link to this definition">¶</a></dt>
+<dd><p>Aktualizuje przyciski zgodnie z aktualną regułą w modelu.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>model</strong> – instancja GameModel</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">game-of-life-pygame</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Szukaj" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Nawigacja</h3>
+<p class="caption" role="heading"><span class="caption-text">Moduły:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Controller.html">Controller module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EventEmitter.html">EventEmitter module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Model.html">Model module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationOptionsMenu.html">SimulationOptionsMenu module</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">SimulationRulesMenu module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#SimulationRulesMenu.SimulationRulesMenu"><code class="docutils literal notranslate"><span class="pre">SimulationRulesMenu</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="View.html">View module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main.html">main module</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="SimulationOptionsMenu.html" title="poprzedni rozdział">SimulationOptionsMenu module</a></li>
+      <li>Next: <a href="View.html" title="następny rozdział">View module</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Aleksandra,Mateusz.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/SimulationRulesMenu.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

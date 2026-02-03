@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html lang="pl" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>src &#8212; game-of-life-pygame 1.0 - dokumentacja</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=331e28ce"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=2827c288"></script>
+    <link rel="index" title="Indeks" href="genindex.html" />
+    <link rel="search" title="Szukaj" href="search.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="src">
+<h1>src<a class="headerlink" href="#src" title="Link to this heading">¶</a></h1>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Controller.html">Controller module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Controller.html#Controller.GameController"><code class="docutils literal notranslate"><span class="pre">GameController</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Controller.html#Controller.GameController.play"><code class="docutils literal notranslate"><span class="pre">GameController.play()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="EventEmitter.html">EventEmitter module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="EventEmitter.html#EventEmitter.EventEmitter"><code class="docutils literal notranslate"><span class="pre">EventEmitter</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="EventEmitter.html#EventEmitter.EventEmitter.emit"><code class="docutils literal notranslate"><span class="pre">EventEmitter.emit()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="EventEmitter.html#EventEmitter.EventEmitter.off"><code class="docutils literal notranslate"><span class="pre">EventEmitter.off()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="EventEmitter.html#EventEmitter.EventEmitter.on"><code class="docutils literal notranslate"><span class="pre">EventEmitter.on()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="Model.html">Model module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="Model.html#Model.CellGrid"><code class="docutils literal notranslate"><span class="pre">CellGrid</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.copy"><code class="docutils literal notranslate"><span class="pre">CellGrid.copy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.count_alive_neighbours"><code class="docutils literal notranslate"><span class="pre">CellGrid.count_alive_neighbours()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.get_cell_at"><code class="docutils literal notranslate"><span class="pre">CellGrid.get_cell_at()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.get_size"><code class="docutils literal notranslate"><span class="pre">CellGrid.get_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.reset"><code class="docutils literal notranslate"><span class="pre">CellGrid.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.CellGrid.set_cell_at"><code class="docutils literal notranslate"><span class="pre">CellGrid.set_cell_at()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Model.html#Model.GameModel"><code class="docutils literal notranslate"><span class="pre">GameModel</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.get_cell"><code class="docutils literal notranslate"><span class="pre">GameModel.get_cell()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.get_rule"><code class="docutils literal notranslate"><span class="pre">GameModel.get_rule()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.set_cell"><code class="docutils literal notranslate"><span class="pre">GameModel.set_cell()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.set_is_simulating"><code class="docutils literal notranslate"><span class="pre">GameModel.set_is_simulating()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.set_rule"><code class="docutils literal notranslate"><span class="pre">GameModel.set_rule()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.set_state"><code class="docutils literal notranslate"><span class="pre">GameModel.set_state()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.GameModel.simulate"><code class="docutils literal notranslate"><span class="pre">GameModel.simulate()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Model.html#Model.Rule"><code class="docutils literal notranslate"><span class="pre">Rule</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.Rule.create_rule"><code class="docutils literal notranslate"><span class="pre">Rule.create_rule()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.Rule.to_text"><code class="docutils literal notranslate"><span class="pre">Rule.to_text()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.Rule.toggle_rule_item"><code class="docutils literal notranslate"><span class="pre">Rule.toggle_rule_item()</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="Model.html#Model.TorusCellGrid"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.copy"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.copy()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.count_alive_neighbours"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.count_alive_neighbours()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.get_cell_at"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.get_cell_at()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.get_size"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.get_size()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.reset"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.reset()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="Model.html#Model.TorusCellGrid.set_cell_at"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid.set_cell_at()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationOptionsMenu.html">SimulationOptionsMenu module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SimulationOptionsMenu.html#SimulationOptionsMenu.SimulationOptionsMenu"><code class="docutils literal notranslate"><span class="pre">SimulationOptionsMenu</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="SimulationOptionsMenu.html#SimulationOptionsMenu.SimulationOptionsMenu.handle_button_press_event"><code class="docutils literal notranslate"><span class="pre">SimulationOptionsMenu.handle_button_press_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="SimulationOptionsMenu.html#SimulationOptionsMenu.SimulationOptionsMenu.handle_text_entry_event"><code class="docutils literal notranslate"><span class="pre">SimulationOptionsMenu.handle_text_entry_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="SimulationOptionsMenu.html#SimulationOptionsMenu.SimulationOptionsMenu.render"><code class="docutils literal notranslate"><span class="pre">SimulationOptionsMenu.render()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationRulesMenu.html">SimulationRulesMenu module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="SimulationRulesMenu.html#SimulationRulesMenu.SimulationRulesMenu"><code class="docutils literal notranslate"><span class="pre">SimulationRulesMenu</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="SimulationRulesMenu.html#SimulationRulesMenu.SimulationRulesMenu.handle_button_press_event"><code class="docutils literal notranslate"><span class="pre">SimulationRulesMenu.handle_button_press_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="SimulationRulesMenu.html#SimulationRulesMenu.SimulationRulesMenu.handle_text_entry_event"><code class="docutils literal notranslate"><span class="pre">SimulationRulesMenu.handle_text_entry_event()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="SimulationRulesMenu.html#SimulationRulesMenu.SimulationRulesMenu.render"><code class="docutils literal notranslate"><span class="pre">SimulationRulesMenu.render()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="View.html">View module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="View.html#View.PygameView"><code class="docutils literal notranslate"><span class="pre">PygameView</span></code></a><ul>
+<li class="toctree-l3"><a class="reference internal" href="View.html#View.PygameView.dispose"><code class="docutils literal notranslate"><span class="pre">PygameView.dispose()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="View.html#View.PygameView.on_set_cell"><code class="docutils literal notranslate"><span class="pre">PygameView.on_set_cell()</span></code></a></li>
+<li class="toctree-l3"><a class="reference internal" href="View.html#View.PygameView.render"><code class="docutils literal notranslate"><span class="pre">PygameView.render()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="main.html">main module</a></li>
+</ul>
+</div>
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">game-of-life-pygame</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Szukaj" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Nawigacja</h3>
+<p class="caption" role="heading"><span class="caption-text">Moduły:</span></p>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="Controller.html">Controller module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EventEmitter.html">EventEmitter module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="Model.html">Model module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationOptionsMenu.html">SimulationOptionsMenu module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationRulesMenu.html">SimulationRulesMenu module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="View.html">View module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main.html">main module</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Aleksandra,Mateusz.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/modules.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>

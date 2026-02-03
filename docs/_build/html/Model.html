@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html lang="pl" data-content_root="./">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Model module &#8212; game-of-life-pygame 1.0 - dokumentacja</title>
+    <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=5ecbeea2" />
+    <link rel="stylesheet" type="text/css" href="_static/basic.css?v=b08954a9" />
+    <link rel="stylesheet" type="text/css" href="_static/alabaster.css?v=27fed22d" />
+    <script src="_static/documentation_options.js?v=331e28ce"></script>
+    <script src="_static/doctools.js?v=9bcbadda"></script>
+    <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+    <script src="_static/translations.js?v=2827c288"></script>
+    <link rel="index" title="Indeks" href="genindex.html" />
+    <link rel="search" title="Szukaj" href="search.html" />
+    <link rel="next" title="SimulationOptionsMenu module" href="SimulationOptionsMenu.html" />
+    <link rel="prev" title="EventEmitter module" href="EventEmitter.html" />
+   
+  <link rel="stylesheet" href="_static/custom.css" type="text/css" />
+  
+
+  
+  
+
+  </head><body>
+  
+
+    <div class="document">
+      <div class="documentwrapper">
+        <div class="bodywrapper">
+          
+
+          <div class="body" role="main">
+            
+  <section id="module-Model">
+<span id="model-module"></span><h1>Model module<a class="headerlink" href="#module-Model" title="Link to this heading">¶</a></h1>
+<p>Moduł zawierający model logiki gry w życie:
+- struktury danych do przechowywania siatki komórek,
+- klasy reguł (Rule),
+- główną klasę modelu symulacji (GameModel).</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="Model.CellGrid">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Model.</span></span><span class="sig-name descname"><span class="pre">CellGrid</span></span><a class="headerlink" href="#Model.CellGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Klasy bazowe: <code class="xref py py-class docutils literal notranslate"><span class="pre">ABC</span></code></p>
+<p>Abstrakcyjna klasa bazowa reprezentująca siatkę komórek.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.copy">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Model.CellGrid.copy" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca głęboką kopię siatki komórek.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.count_alive_neighbours">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">count_alive_neighbours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#Model.CellGrid.count_alive_neighbours" title="Link to this definition">¶</a></dt>
+<dd><p>Zlicza żyjących sąsiadów komórki.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> – pozycja komórki (Vector2)</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>liczba żyjących sąsiadów</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.get_cell_at">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_cell_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#Model.CellGrid.get_cell_at" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca stan komórki w danej pozycji.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> – pozycja komórki (Vector2)</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>True jeśli komórka żyje, False w przeciwnym razie</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.get_size">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">get_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pygame.Vector2</span></span></span><a class="headerlink" href="#Model.CellGrid.get_size" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca rozmiar siatki.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Zwraca<span class="colon">:</span></dt>
+<dd class="field-odd"><p>wektor (Vector2) z szerokością i wysokością</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.reset">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#Model.CellGrid.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Resetuje stan wszystkich komórek do wartości False (martwe).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.CellGrid.set_cell_at">
+<em class="property"><span class="k"><span class="pre">abstractmethod</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">set_cell_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_val</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#Model.CellGrid.set_cell_at" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia stan komórki w danej pozycji.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> – pozycja komórki (Vector2)</p></li>
+<li><p><strong>new_val</strong> – True jeśli komórka ma żyć, False jeśli umrzeć</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Model.GameModel">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Model.</span></span><span class="sig-name descname"><span class="pre">GameModel</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cell_grid</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#Model.CellGrid" title="Model.CellGrid"><span class="pre">CellGrid</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel" title="Link to this definition">¶</a></dt>
+<dd><p>Klasy bazowe: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Główna klasa modelu gry – przechowuje siatkę, stan i reguły symulacji.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.get_cell">
+<span class="sig-name descname"><span class="pre">get_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#Model.GameModel.get_cell" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca stan komórki w danej pozycji.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> – pozycja komórki</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>True jeśli żywa</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.get_rule">
+<span class="sig-name descname"><span class="pre">get_rule</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><a class="reference internal" href="#Model.Rule" title="Model.Rule"><span class="pre">Rule</span></a></span></span><a class="headerlink" href="#Model.GameModel.get_rule" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca bieżącą regułę.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.set_cell">
+<span class="sig-name descname"><span class="pre">set_cell</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cell_value</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel.set_cell" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia pojedynczą komórkę w danej pozycji.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> – pozycja komórki</p></li>
+<li><p><strong>cell_value</strong> – True jeśli żywa, False jeśli martwa</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.set_is_simulating">
+<span class="sig-name descname"><span class="pre">set_is_simulating</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">is_playing</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">bool</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel.set_is_simulating" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia, czy symulacja ma być aktualnie aktywna.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>is_playing</strong> – True jeśli gra ma się toczyć</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.set_rule">
+<span class="sig-name descname"><span class="pre">set_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#Model.Rule" title="Model.Rule"><span class="pre">Rule</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel.set_rule" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia regułę gry.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rule</strong> – instancja klasy Rule</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.set_state">
+<span class="sig-name descname"><span class="pre">set_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><a class="reference internal" href="#Model.CellGrid" title="Model.CellGrid"><span class="pre">CellGrid</span></a></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel.set_state" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia nowy stan siatki komórek.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> – nowa siatka komórek</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.GameModel.simulate">
+<span class="sig-name descname"><span class="pre">simulate</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Model.GameModel.simulate" title="Link to this definition">¶</a></dt>
+<dd><p>Wykonuje jedną iterację symulacji.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Model.Rule">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Model.</span></span><span class="sig-name descname"><span class="pre">Rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">survive_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">born_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.Rule" title="Link to this definition">¶</a></dt>
+<dd><p>Klasy bazowe: <code class="xref py py-class docutils literal notranslate"><span class="pre">object</span></code></p>
+<p>Klasa reprezentująca regułę gry (np. 23/3).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.Rule.create_rule">
+<em class="property"><span class="k"><span class="pre">static</span></span><span class="w"> </span></em><span class="sig-name descname"><span class="pre">create_rule</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule_str</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">str</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.Rule.create_rule" title="Link to this definition">¶</a></dt>
+<dd><p>Tworzy nową regułę na podstawie tekstu (np. «23/3»).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rule_str</strong> – reguła w formacie «survive/born»</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>instancja klasy Rule</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.Rule.to_text">
+<span class="sig-name descname"><span class="pre">to_text</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Model.Rule.to_text" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca regułę w formacie tekstowym (np. «23/3»).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.Rule.toggle_rule_item">
+<span class="sig-name descname"><span class="pre">toggle_rule_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">rule_index</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">tuple</span><span class="p"><span class="pre">[</span></span><span class="pre">int</span><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="pre">int</span><span class="p"><span class="pre">]</span></span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.Rule.toggle_rule_item" title="Link to this definition">¶</a></dt>
+<dd><p>Włącza/wyłącza daną wartość reguły (narodziny lub przeżycie).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>rule_index</strong> – (0 lub 1, wartość), gdzie 0 – przeżycie, 1 – narodziny</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="Model.TorusCellGrid">
+<em class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></em><span class="sig-prename descclassname"><span class="pre">Model.</span></span><span class="sig-name descname"><span class="pre">TorusCellGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">size</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span><a class="headerlink" href="#Model.TorusCellGrid" title="Link to this definition">¶</a></dt>
+<dd><p>Klasy bazowe: <a class="reference internal" href="#Model.CellGrid" title="Model.CellGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">CellGrid</span></code></a></p>
+<p>Konkretna implementacja CellGrid z topologią torusa (zapętlenie brzegów).</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Model.TorusCellGrid.copy" title="Link to this definition">¶</a></dt>
+<dd><p>Tworzy kopię tej siatki.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.count_alive_neighbours">
+<span class="sig-name descname"><span class="pre">count_alive_neighbours</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">int</span></span></span><a class="headerlink" href="#Model.TorusCellGrid.count_alive_neighbours" title="Link to this definition">¶</a></dt>
+<dd><p>Liczy sąsiadujące żywe komórki (z zapętleniem siatki).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> – pozycja komórki</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>liczba żywych sąsiadów</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.get_cell_at">
+<span class="sig-name descname"><span class="pre">get_cell_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">bool</span></span></span><a class="headerlink" href="#Model.TorusCellGrid.get_cell_at" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca stan komórki w pozycji (z zapętleniem).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> – pozycja komórki</p>
+</dd>
+<dt class="field-even">Zwraca<span class="colon">:</span></dt>
+<dd class="field-even"><p>True jeśli żywa, False jeśli martwa</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.get_size">
+<span class="sig-name descname"><span class="pre">get_size</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">pygame.Vector2</span></span></span><a class="headerlink" href="#Model.TorusCellGrid.get_size" title="Link to this definition">¶</a></dt>
+<dd><p>Zwraca rozmiar siatki.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.reset">
+<span class="sig-name descname"><span class="pre">reset</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="headerlink" href="#Model.TorusCellGrid.reset" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia wszystkie komórki jako martwe.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="Model.TorusCellGrid.set_cell_at">
+<span class="sig-name descname"><span class="pre">set_cell_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">pygame.Vector2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">new_val</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">None</span></span></span><a class="headerlink" href="#Model.TorusCellGrid.set_cell_at" title="Link to this definition">¶</a></dt>
+<dd><p>Ustawia stan komórki w pozycji (z zapętleniem).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parametry<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> – pozycja komórki</p></li>
+<li><p><strong>new_val</strong> – nowy stan (bool)</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+
+
+          </div>
+          
+        </div>
+      </div>
+      <div class="sphinxsidebar" role="navigation" aria-label="Main">
+        <div class="sphinxsidebarwrapper">
+<h1 class="logo"><a href="index.html">game-of-life-pygame</a></h1>
+
+
+
+
+
+
+
+
+
+<search id="searchbox" style="display: none" role="search">
+    <div class="searchformwrapper">
+    <form class="search" action="search.html" method="get">
+      <input type="text" name="q" aria-labelledby="searchlabel" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="Search"/>
+      <input type="submit" value="Szukaj" />
+    </form>
+    </div>
+</search>
+<script>document.getElementById('searchbox').style.display = "block"</script><h3>Nawigacja</h3>
+<p class="caption" role="heading"><span class="caption-text">Moduły:</span></p>
+<ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="Controller.html">Controller module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="EventEmitter.html">EventEmitter module</a></li>
+<li class="toctree-l1 current"><a class="current reference internal" href="#">Model module</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="#Model.CellGrid"><code class="docutils literal notranslate"><span class="pre">CellGrid</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Model.GameModel"><code class="docutils literal notranslate"><span class="pre">GameModel</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Model.Rule"><code class="docutils literal notranslate"><span class="pre">Rule</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="#Model.TorusCellGrid"><code class="docutils literal notranslate"><span class="pre">TorusCellGrid</span></code></a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationOptionsMenu.html">SimulationOptionsMenu module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="SimulationRulesMenu.html">SimulationRulesMenu module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="View.html">View module</a></li>
+<li class="toctree-l1"><a class="reference internal" href="main.html">main module</a></li>
+</ul>
+
+<div class="relations">
+<h3>Related Topics</h3>
+<ul>
+  <li><a href="index.html">Documentation overview</a><ul>
+      <li>Previous: <a href="EventEmitter.html" title="poprzedni rozdział">EventEmitter module</a></li>
+      <li>Next: <a href="SimulationOptionsMenu.html" title="następny rozdział">SimulationOptionsMenu module</a></li>
+  </ul></li>
+</ul>
+</div>
+
+
+
+
+
+
+
+
+        </div>
+      </div>
+      <div class="clearer"></div>
+    </div>
+    <div class="footer">
+      &#169;2025, Aleksandra,Mateusz.
+      
+      |
+      Powered by <a href="https://www.sphinx-doc.org/">Sphinx 8.2.3</a>
+      &amp; <a href="https://alabaster.readthedocs.io">Alabaster 1.0.0</a>
+      
+      |
+      <a href="_sources/Model.rst.txt"
+          rel="nofollow">Page source</a>
+    </div>
+
+    
+
+    
+  </body>
+</html>
